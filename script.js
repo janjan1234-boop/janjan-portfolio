@@ -27,4 +27,26 @@ $(function () {
       scrollTrigger: { trigger: '.profile', start: 'top 78%', once: true }
     }
   );
+
+  gsap.matchMedia().add('(min-width: 1051px)', function () {
+    var track = document.querySelector('.showcase__track');
+    var card = document.querySelector('.showcase__card');
+    var cardCount = document.querySelectorAll('.showcase__card').length;
+    var travel = function () { return card.getBoundingClientRect().width * (cardCount - 1); };
+
+    gsap.to(track, {
+      x: function () { return -travel(); },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.showcase',
+        start: 'top top',
+        end: function () { return '+=' + travel(); },
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true
+      }
+    });
+  });
+
+  $(window).on('load', function () { ScrollTrigger.refresh(); });
 });
